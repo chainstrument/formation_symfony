@@ -262,3 +262,301 @@ form select.is-invalid {
     color: #0c5460;
     border-color: #bee5eb;
 }
+
+/* Append to assets/styles/app.css */
+
+/* Auth pages — login & registration card */
+.auth-card {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2rem 2.25rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #111;
+}
+
+.auth-card form {
+    margin: 0;
+}
+
+.auth-card .auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.auth-card .auth-footer a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.auth-card .auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Admin pages — listing & header */
+.admin-page {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.admin-page .admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.admin-page .admin-header h1 {
+    margin: 0;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.admin-table th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table-actions {
+    text-align: right;
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Header — auth-aware nav (extends the dark header from ch02) */
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+header nav .user-menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+header nav .user-menu .user-email {
+    color: #d1d5db;
+    font-style: italic;
+}
+/* Listing des livres : sidebar de recherche + grille */
+.books-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.search-sidebar {
+    position: sticky;
+    top: 1rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.search-sidebar h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.search-sidebar a {
+    margin-left: 0.75rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .books-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sidebar {
+        position: static;
+    }
+}
+
+
+/* Append to assets/styles/app.css */
+
+/* Form layout */
+form {
+    max-width: 640px;
+    margin: 1.5rem 0;
+}
+
+form > div {
+    margin-bottom: 1rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    color: #333;
+}
+
+form input[type="text"],
+form input[type="url"],
+form input[type="email"],
+form input[type="date"],
+form input[type="number"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form select[multiple] {
+    min-height: 160px;
+}
+
+form input[type="checkbox"] {
+    margin-right: 0.5rem;
+    transform: scale(1.1);
+}
+
+form input[type="checkbox"] + label,
+form label > input[type="checkbox"] {
+    display: inline-block;
+    font-weight: normal;
+}
+
+/* Submit button */
+form button[type="submit"] {
+    background-color: #0066cc;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+form button[type="submit"]:hover {
+    background-color: #0052a3;
+}
+
+/* Validation errors */
+form .form-error-message,
+form ul.form-error-message,
+form .invalid-feedback {
+    color: #c0392b;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    list-style: none;
+    padding: 0;
+}
+
+form input.is-invalid,
+form textarea.is-invalid,
+form select.is-invalid {
+    border-color: #c0392b;
+}
+
+/* Flash messages */
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+.alert-error,
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+/* Pagination : "nav a" met les liens en blanc (menu du header), on force le noir ici */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.pagination a,
+.pagination strong {
+    color: #000;
+    padding: 0.25rem 0.6rem;
+    margin-right: 0;
+}
+
+.pagination strong {
+    background-color: #000;
+    color: #fff;
+}

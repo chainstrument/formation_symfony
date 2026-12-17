@@ -24,6 +24,23 @@
             <a href="{{ path('app_book_index') }}">Books</a>
             <a href="{{ path('app_author_index') }}">Authors</a>
             <a href="{{ path('app_main_contact') }}">Contact</a>
+            <a href="{{ path('app_loan') }}">Loans</a>
+
+        
+
+            {% if (is_granted('ROLE_LIBRARIAN')) %}
+                <a href="{{ path('app_admin_book_index') }}">Admin</a>
+            {% endif %}
+
+            <div class="user-menu">
+                {% if app.user %}
+                    <span class="user-email">{{ app.user.userIdentifier }}</span>
+                    <a href="{{ path('app_logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Login</a>
+                    <a href="{{ path('app_register') }}">Register</a>
+                {% endif %}
+            </div>
         </nav>
     </header>
     <main>
