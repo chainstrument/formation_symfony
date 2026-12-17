@@ -24,5 +24,14 @@
     {% endif %}
 
     <a href="{{ path('app_book_index') }}" class="btn btn-outline-secondary">← Back to all books</a>
-    <a href="{{ path('app_admin_book_edit', {id: book.id}) }}" class="btn btn-outline-secondary">Edit</a>
+      {% if is_granted('book.edit_details', book) %} 
+        <a href="{{ path('app_admin_book_edit', {id: book.id}) }}" class="btn btn-outline-secondary">Edit</a>
+    {% endif %}
+
+    {% if is_granted('ROLE_USER') and book.available %}
+        <form method="post" action="{{ path('app_loan_new', {id: book.id}) }}" style="display: inline">
+            <button type="submit" class="btn">Borrow</button>
+        </form>
+    {% endif %}
+
 {% endblock %}

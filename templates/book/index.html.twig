@@ -5,24 +5,75 @@
 {% block body %}
     <h1>Our Collection ({{ books|length }} book{{ books|length > 1 ? 's' : '' }})</h1>
 
-    <div class="book-grid">
-        {% for book in books %}
-            <div class="book-card">
-                <h2>
-                    <a href="{{ path('app_book_show', {id: book.id}) }}">
-                        {{ book.title }}
-                    </a>
-                </h2>
-                <p>
-                    {{ book.authors|map(a => a.name)|join(', ')|default('Unknown author') }}
-                    {% if book.publicationDate %} - {{ book.publicationDate|date('Y') }}{% endif %}
-                </p>
-                {% if book.genres is not empty %}
-                    <p><em>{{ book.genres|map(g => g.name)|join(', ') }}</em></p>
-                {% endif %}
-            </div>
-        {% else %}
-            <p>No books found.</p>
+    <div class="books-layout">
+        <aside class="search-sidebar">
+            <h2>Search</h2>
+           <form method="get" action="{{ path('app_book_index') }}">
+    <label for="q">Title</label>
+    <input type="search" id="q" name="q" value="{{ criteria.q }}">
+
+    <label for="author">Author</label>
+    <input type="text" id="author" name="author" value="{{ criteria.author }}">
+
+    <label for="genre">Genre</label>
+    <select id="genre" name="genre">
+        <option value="">All</option>
+        {% for genre in genres %}
+            <option value="{{ genre.id }}" {{ criteria.genre == genre.id ? 'selected' }}>{{ genre.name }}</option>
         {% endfor %}
+    </select>
+
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+        <option value="">Default</option>
+        {% for col in sortColumns %}
+            <option value="{{ col.value }}" {{ criteria.sort == col ? 'selected' }}>{{ col.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="direction">
+        <option value="asc" {{ criteria.direction == 'asc' ? 'selected' }}>↑ Asc</option>
+        <option value="desc" {{ criteria.direction == 'desc' ? 'selected' }}>↓ Desc</option>
+    </select>
+
+    <button type="submit">Search</button> 
+</form>
+        </aside>
+
+        <div class="book-grid">
+            {% for book in books %}
+                <div class="book-card">
+                    <h2>
+                        <a href="{{ path('app_book_show', {id: book.id}) }}">
+                            {{ book.title }}
+                        </a>
+                    </h2>
+                    <p>
+                        {{ book.authors|map(a => a.name)|join(', ')|default('Unknown author') }}
+                        {% if book.publicationDate %} - {{ book.publicationDate|date('Y') }}{% endif %}
+                    </p>
+                    {% if book.genres is not empty %}
+                        <p><em>{{ book.genres|map(g => g.name)|join(', ') }}</em></p>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>No books found.</p>
+            {% endfor %}
+        </div>
     </div>
+
+    {% if pages > 1 %}
+        <nav class="pagination">
+            {# On garde les critères de recherche dans l'URL, on change seulement "page" #}
+            {% if criteria.page > 1 %}
+                <a href="{{ path('app_book_index', app.request.query.all|merge({page: criteria.page - 1})) }}">&laquo; Prev</a>
+            {% endif %}
+
+            <strong>{{ criteria.page }} / {{ pages }}</strong>
+
+            {% if criteria.page < pages %}
+                <a href="{{ path('app_book_index', app.request.query.all|merge({page: criteria.page + 1})) }}">Next &raquo;</a>
+            {% endif %}
+        </nav>
+    {% endif %}
 {% endblock %}
